@@ -7,9 +7,11 @@ fiberassign change log
 ------------------
 * Update `fba_rerun` to include some additional versions for debugging (PR `#528`_).
 * `fba_launch` can now override $SKYBRICKS_DIR with the `--skybricks_dir` command line option. (PR `#529`_).
+* Tile obsconditions cut now correctly cuts non matching targets, if after the tuen on date (PR `#531`_).
 
 .. _`#528`: https://github.com/desihub/fiberassign/pull/528
-.. _`#528`: https://github.com/desihub/fiberassign/pull/529
+.. _`#529`: https://github.com/desihub/fiberassign/pull/529
+.. _`#531`: https://github.com/desihub/fiberassign/pull/531
 
 6.0.3 (2026-09-21)
 ------------------
