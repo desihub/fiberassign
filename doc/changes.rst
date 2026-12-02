@@ -3,6 +3,9 @@
 fiberassign change log
 ======================
 
+6.0.5 (Unreleased)
+------------------
+
 6.0.4 (2026-12-02)
 ------------------
 * Update `fba_rerun` to include some additional versions for debugging (PR `#528`_).
