@@ -199,7 +199,7 @@ def main():
     # which we then pass to fba_launch to override the environment variable.
     skybricksdir = get_dep_ver("SKYBRICKS_DIR")
     if (skybricksdir != "-") and not args.dont_override_skybricks:
-        skybricksdir = substitute_desiroot(skybricksdir, forward=False, dvs_ro=(not args.no_dvsro))
+        skybricksdir = substitute_desiroot(skybricksdir, forward=False, dvs_ro=(not args.no_dvsro), alt_desiroot=orig_desiroot)
         mydict["--skybricks_dir"] = skybricksdir
 
     # AR command line to execute

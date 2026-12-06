@@ -616,7 +616,7 @@ def get_main_early_nonrepro_tiles():
     d = Table.read(fn)
     return d
 
-def substitute_desiroot(path, forward=True, dvs_ro=False):
+def substitute_desiroot(path, forward=True, dvs_ro=False, alt_desiroot=None):
     """
     Given a file path, insert DESIROOT in place of the actual string stored
         in the environment variable $DESI_ROOT, or vice versa.
@@ -629,6 +629,10 @@ def substitute_desiroot(path, forward=True, dvs_ro=False):
             with the value of $DESI_ROOT
         dvs_ro (optional, defaults to False): if forward=False, also replace
             "/global/" with "/dvs_ro/" (bool)
+        hdr (optional, defaults to None): if passed and forward=False, check for
+            and replace the alt_desiroot string inside the path,
+            in addition to "DESIROOT" and "$DESI_ROOT". Helps catch cases where
+            DESIROOT was not correctly substituted in
 
     Returns:
         new_path: the updated path (string)
@@ -640,7 +644,7 @@ def substitute_desiroot(path, forward=True, dvs_ro=False):
         If $DESI_ROOT is not set, path is returned unchanged.
     """
     if ("DESI_ROOT" not in os.environ):
-        # DG - If it's nt in the environment then there's nothing we can replace with.
+        # DG - If it's not in the environment then there's nothing we can replace with.
         return path
     desiroot = os.environ["DESI_ROOT"]
 
@@ -654,7 +658,10 @@ def substitute_desiroot(path, forward=True, dvs_ro=False):
     # DG - Backward goes DESIROOT -> path
     else:
         new_path = path
-        for token in ("$DESI_ROOT", "DESIROOT"):
+        tokens =  ["$DESI_ROOT", "DESIROOT"]
+        if alt_desiroot is not None:
+            tokens += [alt_desiroot]
+        for token in tokens:
             if new_path.startswith(token):
                 new_path = new_path.replace(token, desiroot, 1)
                 break
