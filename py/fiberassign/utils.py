@@ -629,8 +629,8 @@ def substitute_desiroot(path, forward=True, dvs_ro=False, alt_desiroot=None):
             with the value of $DESI_ROOT
         dvs_ro (optional, defaults to False): if forward=False, also replace
             "/global/" with "/dvs_ro/" (bool)
-        hdr (optional, defaults to None): if passed and forward=False, check for
-            and replace the alt_desiroot string inside the path,
+        alt_desiroot (optional, defaults to None): if passed and forward=False,
+            check for and replace the alt_desiroot string inside the path,
             in addition to "DESIROOT" and "$DESI_ROOT". Helps catch cases where
             DESIROOT was not correctly substituted in
 
