@@ -650,7 +650,8 @@ def substitute_desiroot(path, forward=True, dvs_ro=False, alt_desiroot=None):
 
     # DG - Forward goes from path -> DESIROOT
     if forward:
-        new_path = path.replace("/dvs_ro/", "/global/") # If dvs_ro is there, swap it to global, otherwise nothing happens
+        if path.startswith("/dvs_ro/"):
+            new_path = path.replace("/dvs_ro/", "/global/") # If dvs_ro is there, swap it to global, otherwise nothing happens
 
         # DG - Check for starting first, for safety in case it appears in the middle for some reason.
         if new_path.startswith(desiroot):
@@ -665,6 +666,6 @@ def substitute_desiroot(path, forward=True, dvs_ro=False, alt_desiroot=None):
             if new_path.startswith(token):
                 new_path = new_path.replace(token, desiroot, 1)
                 break
-        if dvs_ro:
+        if dvs_ro and new_path.startswith("/global/"):
             new_path = new_path.replace("/global/", "/dvs_ro/", 1)
     return new_path
