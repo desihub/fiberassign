@@ -5,6 +5,9 @@ fiberassign change log
 
 6.0.5 (Unreleased)
 ------------------
+* Refactor substituting DESI_ROOT in headers and fba_launch. (PR `#530`)
+
+.. _`#530`: https://github.com/desihub/fiberassign/pull/530
 
 6.0.4 (2026-12-02)
 ------------------
