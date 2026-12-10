@@ -615,3 +615,58 @@ def get_main_early_nonrepro_tiles():
     fn = resources.files("fiberassign") / "data" / "tiles-main-dtver-1.0.0.ecsv"
     d = Table.read(fn)
     return d
+
+def substitute_desiroot(path, forward=True, dvs_ro=False, alt_desiroot=None):
+    """
+    Given a file path, insert DESIROOT in place of the actual string stored
+        in the environment variable $DESI_ROOT, or vice versa.
+
+    Args:
+        path: the file path to replace in (string)
+        forward (optional, defaults to True): direction of the substitution
+            (bool): if True, replace the value of $DESI_ROOT with the
+            "DESIROOT" string; if False, replace the "DESIROOT" string
+            with the value of $DESI_ROOT
+        dvs_ro (optional, defaults to False): if forward=False, also replace
+            "/global/" with "/dvs_ro/" (bool)
+        alt_desiroot (optional, defaults to None): if passed and forward=False,
+            check for and replace the alt_desiroot string inside the path,
+            in addition to "DESIROOT" and "$DESI_ROOT". Helps catch cases where
+            DESIROOT was not correctly substituted in
+
+    Returns:
+        new_path: the updated path (string)
+
+    Notes:
+        In the forward direction, "/dvs_ro/" is first replaced by "/global/".
+        Only a leading occurrence of DESIROOT (or of its value) is
+            substituted.
+        If $DESI_ROOT is not set, path is returned unchanged.
+    """
+    if ("DESI_ROOT" not in os.environ):
+        # DG - If it's not in the environment then there's nothing we can replace with.
+        return path
+    desiroot = os.environ["DESI_ROOT"]
+
+    # DG - Forward goes from path -> DESIROOT
+    if forward:
+        new_path = path
+        if new_path.startswith("/dvs_ro/"):
+            new_path = path.replace("/dvs_ro/", "/global/") # If dvs_ro is there, swap it to global, otherwise nothing happens
+
+        # DG - Check for starting first, for safety in case it appears in the middle for some reason.
+        if new_path.startswith(desiroot):
+            new_path = new_path.replace(desiroot, "DESIROOT", 1)
+    # DG - Backward goes DESIROOT -> path
+    else:
+        new_path = path
+        tokens =  ["$DESI_ROOT", "DESIROOT"]
+        if alt_desiroot is not None:
+            tokens += [alt_desiroot]
+        for token in tokens:
+            if new_path.startswith(token):
+                new_path = new_path.replace(token, desiroot, 1)
+                break
+        if dvs_ro and new_path.startswith("/global/"):
+            new_path = new_path.replace("/global/", "/dvs_ro/", 1)
+    return new_path
