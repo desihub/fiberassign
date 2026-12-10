@@ -3,7 +3,7 @@
 fiberassign change log
 ======================
 
-6.0.5 (Unreleased)
+6.0.5 (2026-12-10)
 ------------------
 * Refactor substituting DESI_ROOT in headers and fba_launch. (PR `#530`)
 
